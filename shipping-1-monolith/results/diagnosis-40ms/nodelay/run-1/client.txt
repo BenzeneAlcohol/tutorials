@@ -1,0 +1,5 @@
+STARTED
+Orders confirmed: 200 of 200
+Example failure: none
+Unanswered 20 s after the start: 80
+Latency of the 200 confirmed orders due in the first 20 s (ms): average 7567, p95 12058, p99 12217, worst 12417

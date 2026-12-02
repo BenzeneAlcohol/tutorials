@@ -1,0 +1,13 @@
+PUT /orders/a%20b        -> 201
+GET /orders/from-a-get   -> 201
+PUT /orders/order-0001   -> 201
+the app had STOPPED. Restart 1:
+the app had STOPPED. Restart 2:
+at the end, the app has STOPPED again
+orders and jobs (order | status | attempt):
+a b|running|3
+from-a-get|running|3
+order-0001|running|3
+why it stopped:
+      3 Caused by: java.net.URISyntaxException: Illegal character in query at index 41: http://localhost:8119/shipments?orderId=a b
+      3 java.lang.IllegalArgumentException: Illegal character in query at index 41: http://localhost:8119/shipments?orderId=a b

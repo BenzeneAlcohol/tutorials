@@ -1,0 +1,3 @@
+- [Blog writing style](blog-writing-style.md) — narrative, longer human sentences; implementation and why before findings; no punchy bold one-liners; explain processes, ports and endpoints before code
+- [Order shipping series](order-shipping-series.md) — four-phase replacement for pg-queue; Kafka separate; design first, no code until the user says go
+- [Vacation cloud setup](vacation-cloud-setup.md) — from 2026-12-03 working via cloud sessions; personal/ copies in repo; sync back on return

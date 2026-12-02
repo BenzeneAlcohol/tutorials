@@ -1,0 +1,80 @@
+=== 1. The processes (the app has no workers yet, so nothing can ship)
+  31353 java -Dsun.net.httpserver.nodelay=true -cp ... demo.FakeWarehouse results/walkthrough/run-1
+  31380 java -cp ... demo.App queue order 0 none
+
+=== 2. Checkout: calls to the app on port 8111
+PUT http://localhost:8111/orders/order-0001
+  -> 201 
+PUT http://localhost:8111/orders/order-0001
+  -> 200 
+PUT http://localhost:8111/orders/order-0001
+  -> 409 
+PUT http://localhost:8111/orders/a%20b
+  -> 400 
+GET http://localhost:8111/orders/order-0001
+  -> 405 
+
+=== 3. After checkout
+     id     |    address    
+------------+---------------
+ order-0001 | 1 Main Street
+
+ id |  order_id  | status  | attempt 
+----+------------+---------+---------
+  1 | order-0001 | waiting |       0
+
+ shipment_id | order_id 
+-------------+----------
+
+warehouse requests.txt:
+warehouse shipments.txt:
+
+=== 4. While the warehouse is handling the request
+     id     |    address    
+------------+---------------
+ order-0001 | 1 Main Street
+
+ id |  order_id  | status  | attempt 
+----+------------+---------+---------
+  1 | order-0001 | running |       1
+
+ shipment_id | order_id 
+-------------+----------
+
+warehouse requests.txt:
+  1	2026-12-01T13:23:35.400370002Z	order-0001	ship-order-0001
+warehouse shipments.txt:
+GET http://localhost:8119/test/active
+  -> 200 1
+
+=== 5. After the job is finished
+     id     |    address    
+------------+---------------
+ order-0001 | 1 Main Street
+
+ id |  order_id  | status | attempt 
+----+------------+--------+---------
+  1 | order-0001 | done   |       1
+
+ shipment_id |  order_id  
+-------------+------------
+ SHP-0001    | order-0001
+
+warehouse requests.txt:
+  1	2026-12-01T13:23:35.400370002Z	order-0001	ship-order-0001
+warehouse shipments.txt:
+  SHP-0001	order-0001	ship-order-0001	1	2026-12-01T13:23:38.407584023Z
+
+=== 6. Calling the warehouse directly on port 8119, without the app
+PUT http://localhost:8119/test/delay?millis=100
+  -> 200 ok
+POST http://localhost:8119/shipments?orderId=order-0001
+  -> 200 SHP-0001
+POST http://localhost:8119/shipments?orderId=order-0001
+  -> 422 this key was already used with different details
+POST http://localhost:8119/shipments?orderId=order-0002
+  -> 201 SHP-0002
+POST http://localhost:8119/shipments?orderId=order-0002
+  -> 201 SHP-0003
+GET http://localhost:8119/test/active
+  -> 200 0

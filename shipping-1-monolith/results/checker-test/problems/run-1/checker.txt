@@ -1,0 +1,40 @@
+Orders confirmed to the client : 2
+Orders in Postgres             : 8
+Jobs in Postgres               : 7   (highest attempt number: 2)
+Requests to the warehouse      : 11
+Shipments at the warehouse     : 11
+Shipments saved in Postgres    : 10
+LOST: 1   (confirmed to the client, but not in Postgres)
+  lost
+DUPLICATE: 3   (the warehouse has more than one shipment for an order)
+  dup-changed-key has 2 shipments: SHP-04, SHP-05
+  dup-no-key has 2 shipments: SHP-02, SHP-03
+  dup-same-key has 2 shipments: SHP-06, SHP-07
+MISSING: 1   (we have the order, but the warehouse has no shipment for it)
+  missing
+UNEXPECTED: 1   (the warehouse has a shipment for an order we don't have)
+  SHP-10 for unexpected
+NOT SAVED: 2   (the warehouse has a shipment ID that we haven't saved for that order)
+  SHP-08 for not-saved
+  SHP-10 for unexpected
+NOT FOUND: 1   (we saved a shipment ID that the warehouse doesn't have for that order)
+  SHP-99 for not-found
+NO JOB: 1   (an order without a job)
+  no-job
+NOT DONE: 1   (a job that isn't finished)
+  missing is waiting, attempt 0
+DONE WITHOUT SHIPMENT: 1   (a finished job without a saved shipment ID)
+  not-saved
+Requests for dup-changed-key:
+  request 4   key: attempt-1   created SHP-04, saved in our database
+  request 5   key: attempt-2   created SHP-05, saved in our database
+  Likely cause: the key changed between attempts
+Requests for dup-no-key:
+  request 2   key: none   created SHP-02, saved in our database
+  request 3   key: none   created SHP-03, saved in our database
+  Likely cause: the app didn't send a key
+Requests for dup-same-key:
+  request 6   key: same   created SHP-06, saved in our database
+  request 7   key: same   created SHP-07, saved in our database
+  Likely cause: the warehouse forgot the key, or its duplicate protection failed
+RESULT: FAIL

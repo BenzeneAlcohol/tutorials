@@ -1,0 +1,10 @@
+#!/bin/bash
+# Runs inside the primary the first time it starts.
+set -e
+psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" <<SQL
+  CREATE ROLE replicator WITH REPLICATION LOGIN PASSWORD '${replication_password}';
+  CREATE TABLE products (id INT PRIMARY KEY, name TEXT, stock INT);
+  INSERT INTO products VALUES (1, 'Headphones', 1000);
+SQL
+# Allow the replica to connect for replication
+echo "host replication replicator all scram-sha-256" >> "$PGDATA/pg_hba.conf"

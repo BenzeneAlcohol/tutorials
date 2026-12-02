@@ -1,0 +1,147 @@
+=== results/crash-queue-order-before-commit-resend/run-1 (the order is sent again after the restart)
+kill -9 at 15:40:53.703, app process 504604
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 1)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS
+=== results/crash-queue-order-before-commit-resend/run-2 (the order is sent again after the restart)
+kill -9 at 15:40:59.337, app process 505205
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 1)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS
+=== results/crash-queue-order-before-commit-resend/run-3 (the order is sent again after the restart)
+kill -9 at 15:41:04.937, app process 505791
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 1)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS
+=== results/crash-queue-order-before-reply-resend/run-1 (the order is sent again after the restart)
+kill -9 at 15:41:10.581, app process 506375
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 1)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS
+=== results/crash-queue-order-before-reply-resend/run-2 (the order is sent again after the restart)
+kill -9 at 15:41:16.240, app process 506972
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 1)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS
+=== results/crash-queue-order-before-reply-resend/run-3 (the order is sent again after the restart)
+kill -9 at 15:41:21.927, app process 507568
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 1)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS
+=== results/crash-queue-order-before-call-resend/run-1 (the order is sent again after the restart)
+kill -9 at 15:41:27.647, app process 508154
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS
+=== results/crash-queue-order-before-call-resend/run-2 (the order is sent again after the restart)
+kill -9 at 15:41:33.421, app process 508735
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS
+=== results/crash-queue-order-before-call-resend/run-3 (the order is sent again after the restart)
+kill -9 at 15:41:38.459, app process 509345
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS
+=== results/crash-queue-order-after-shipment-resend/run-1 (the order is sent again after the restart)
+kill -9 at 15:41:44.218, app process 509936
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+Requests for order-0001:
+  request 1   key: ship-order-0001   created SHP-0001, saved in our database
+  request 2   key: ship-order-0001   didn't create a shipment
+RESULT: PASS
+Valid run: the warehouse received the request twice
+=== results/crash-queue-order-after-shipment-resend/run-2 (the order is sent again after the restart)
+kill -9 at 15:41:49.943, app process 510552
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+Requests for order-0001:
+  request 1   key: ship-order-0001   created SHP-0001, saved in our database
+  request 2   key: ship-order-0001   didn't create a shipment
+RESULT: PASS
+Valid run: the warehouse received the request twice
+=== results/crash-queue-order-after-shipment-resend/run-3 (the order is sent again after the restart)
+kill -9 at 15:41:55.612, app process 511190
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+Requests for order-0001:
+  request 1   key: ship-order-0001   created SHP-0001, saved in our database
+  request 2   key: ship-order-0001   didn't create a shipment
+RESULT: PASS
+Valid run: the warehouse received the request twice
+=== results/crash-queue-order-after-done-resend/run-1 (the order is sent again after the restart)
+kill -9 at 15:42:01.217, app process 511817
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 1)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS
+=== results/crash-queue-order-after-done-resend/run-2 (the order is sent again after the restart)
+kill -9 at 15:42:06.996, app process 512413
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 1)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS
+=== results/crash-queue-order-after-done-resend/run-3 (the order is sent again after the restart)
+kill -9 at 15:42:12.708, app process 513050
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 1)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS

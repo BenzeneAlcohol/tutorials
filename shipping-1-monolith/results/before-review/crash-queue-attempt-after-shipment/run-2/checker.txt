@@ -1,0 +1,15 @@
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 2
+Shipments saved in Postgres    : 1
+DUPLICATE: 1   (the warehouse has more than one shipment for an order)
+  order-0001 has 2 shipments: SHP-0001, SHP-0002
+NOT SAVED: 1   (the warehouse has a shipment ID that we haven't saved for that order)
+  SHP-0001 for order-0001
+Requests for order-0001:
+  request 1   key: ship-order-0001-attempt-1   created SHP-0001, NOT SAVED in our database
+  request 2   key: ship-order-0001-attempt-2   created SHP-0002, saved in our database
+  Likely cause: the key changed between attempts
+RESULT: FAIL

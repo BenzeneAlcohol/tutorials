@@ -1,0 +1,5 @@
+STARTED
+Orders confirmed: 600 of 600
+Example failure: none
+Unanswered 60 s after the start: 220
+Latency of the 600 confirmed orders due in the first 60 s (ms): average 17712, p95 31187, p99 32285, worst 32885

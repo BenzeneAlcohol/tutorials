@@ -1,0 +1,12 @@
+run-1
+   0.00 s  request 1 arrives, key: ship-order-0001
+   0.70 s  request 2 arrives, key: ship-order-0001
+   3.01 s  SHP-0001 created by request 1
+run-2
+   0.00 s  request 1 arrives, key: ship-order-0001
+   0.57 s  request 2 arrives, key: ship-order-0001
+   3.02 s  SHP-0001 created by request 1
+run-3
+   0.00 s  request 1 arrives, key: ship-order-0001
+   0.76 s  request 2 arrives, key: ship-order-0001
+   3.01 s  SHP-0001 created by request 1

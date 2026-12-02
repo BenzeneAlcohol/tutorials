@@ -1,0 +1,11 @@
+Orders confirmed to the client : 0
+Orders in Postgres             : 0
+Jobs in Postgres               : 0   (highest attempt number: 0)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 0
+UNEXPECTED: 1   (the warehouse has a shipment for an order we don't have)
+  SHP-0001 for order-0001
+NOT SAVED: 1   (the warehouse has a shipment ID that we haven't saved for that order)
+  SHP-0001 for order-0001
+RESULT: FAIL

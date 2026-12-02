@@ -1,0 +1,4 @@
+# Terraform's downloaded plugins and its state (the state can contain passwords)
+.terraform/
+*.tfstate
+*.tfstate.*

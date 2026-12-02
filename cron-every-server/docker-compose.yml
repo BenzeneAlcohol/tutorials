@@ -1,0 +1,8 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo
+      POSTGRES_DB: demo
+    ports: ["5435:5432"]     # 5435 so it doesn't clash with the other tutorials

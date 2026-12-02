@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo
+      POSTGRES_DB: demo
+    ports: ["5437:5432"]
+    # wal_level=logical: write enough detail into the WAL that it can be decoded back into row changes.
+    # (The default, "replica", is only enough for a physical copy of the whole database.)
+    command: ["postgres", "-c", "wal_level=logical"]
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql   # creates the products table on first start

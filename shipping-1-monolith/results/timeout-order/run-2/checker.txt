@@ -1,0 +1,10 @@
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+Requests for order-0001:
+  request 1   key: ship-order-0001   didn't create a shipment
+  request 2   key: ship-order-0001   created SHP-0001, saved in our database
+RESULT: PASS

@@ -1,0 +1,7 @@
+Orders confirmed to the client : 900
+Orders in Postgres             : 900
+Jobs in Postgres               : 900   (highest attempt number: 1)
+Requests to the warehouse      : 900
+Shipments at the warehouse     : 900
+Shipments saved in Postgres    : 900
+RESULT: PASS

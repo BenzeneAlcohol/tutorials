@@ -1,0 +1,225 @@
+=== results/crash-queue-order-before-commit-resend/run-1 (the order is sent again after the restart)
+kill -9 at 16:31:16.834, app process 657586
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 1)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS
+=== results/crash-queue-order-before-commit-resend/run-2 (the order is sent again after the restart)
+kill -9 at 16:31:23.718, app process 658224
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 1)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS
+=== results/crash-queue-order-before-commit-resend/run-3 (the order is sent again after the restart)
+kill -9 at 16:31:30.589, app process 658857
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 1)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS
+=== results/crash-queue-order-before-reply-resend/run-1 (the order is sent again after the restart)
+kill -9 at 16:31:37.734, app process 659489
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 1)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS
+=== results/crash-queue-order-before-reply-resend/run-2 (the order is sent again after the restart)
+kill -9 at 16:31:44.702, app process 660122
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 1)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS
+=== results/crash-queue-order-before-reply-resend/run-3 (the order is sent again after the restart)
+kill -9 at 16:31:51.656, app process 660753
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 1)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS
+=== results/crash-queue-order-before-call-resend/run-1 (the order is sent again after the restart)
+kill -9 at 16:31:59.992, app process 661411
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS
+=== results/crash-queue-order-before-call-resend/run-2 (the order is sent again after the restart)
+kill -9 at 16:32:05.956, app process 662056
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS
+=== results/crash-queue-order-before-call-resend/run-3 (the order is sent again after the restart)
+kill -9 at 16:32:13.179, app process 662698
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS
+=== results/crash-queue-order-during-call-resend/run-1 (the order is sent again after the restart)
+kill -9 at 16:32:20.153, app process 663346
+Valid run: the warehouse received the request twice
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+Requests for order-0001:
+  request 1   key: ship-order-0001   created SHP-0001, saved in our database
+  request 2   key: ship-order-0001   didn't create a shipment
+RESULT: PASS
+=== results/crash-queue-order-during-call-resend/run-2 (the order is sent again after the restart)
+kill -9 at 16:32:29.436, app process 664244
+Valid run: the warehouse received the request twice
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+Requests for order-0001:
+  request 1   key: ship-order-0001   created SHP-0001, saved in our database
+  request 2   key: ship-order-0001   didn't create a shipment
+RESULT: PASS
+=== results/crash-queue-order-during-call-resend/run-3 (the order is sent again after the restart)
+kill -9 at 16:32:38.836, app process 665121
+Valid run: the warehouse received the request twice
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+Requests for order-0001:
+  request 1   key: ship-order-0001   created SHP-0001, saved in our database
+  request 2   key: ship-order-0001   didn't create a shipment
+RESULT: PASS
+=== results/crash-queue-order-after-shipment-resend/run-1 (the order is sent again after the restart)
+kill -9 at 16:32:48.371, app process 666010
+Valid run: the warehouse received the request twice
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+Requests for order-0001:
+  request 1   key: ship-order-0001   created SHP-0001, saved in our database
+  request 2   key: ship-order-0001   didn't create a shipment
+RESULT: PASS
+=== results/crash-queue-order-after-shipment-resend/run-2 (the order is sent again after the restart)
+kill -9 at 16:32:55.508, app process 666682
+Valid run: the warehouse received the request twice
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+Requests for order-0001:
+  request 1   key: ship-order-0001   created SHP-0001, saved in our database
+  request 2   key: ship-order-0001   didn't create a shipment
+RESULT: PASS
+=== results/crash-queue-order-after-shipment-resend/run-3 (the order is sent again after the restart)
+kill -9 at 16:33:02.674, app process 667370
+Valid run: the warehouse received the request twice
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+Requests for order-0001:
+  request 1   key: ship-order-0001   created SHP-0001, saved in our database
+  request 2   key: ship-order-0001   didn't create a shipment
+RESULT: PASS
+=== results/crash-queue-order-mid-save-resend/run-1 (the order is sent again after the restart)
+kill -9 at 16:33:10.255, app process 668039
+Valid run: the warehouse received the request twice
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+Requests for order-0001:
+  request 1   key: ship-order-0001   created SHP-0001, saved in our database
+  request 2   key: ship-order-0001   didn't create a shipment
+RESULT: PASS
+=== results/crash-queue-order-mid-save-resend/run-2 (the order is sent again after the restart)
+kill -9 at 16:33:17.249, app process 668696
+Valid run: the warehouse received the request twice
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+Requests for order-0001:
+  request 1   key: ship-order-0001   created SHP-0001, saved in our database
+  request 2   key: ship-order-0001   didn't create a shipment
+RESULT: PASS
+=== results/crash-queue-order-mid-save-resend/run-3 (the order is sent again after the restart)
+kill -9 at 16:33:24.374, app process 669383
+Valid run: the warehouse received the request twice
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+Requests for order-0001:
+  request 1   key: ship-order-0001   created SHP-0001, saved in our database
+  request 2   key: ship-order-0001   didn't create a shipment
+RESULT: PASS
+=== results/crash-queue-order-after-done-resend/run-1 (the order is sent again after the restart)
+kill -9 at 16:33:31.531, app process 670038
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 1)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS
+=== results/crash-queue-order-after-done-resend/run-2 (the order is sent again after the restart)
+kill -9 at 16:33:38.345, app process 670710
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 1)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS
+=== results/crash-queue-order-after-done-resend/run-3 (the order is sent again after the restart)
+kill -9 at 16:33:45.246, app process 671339
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 1)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: PASS

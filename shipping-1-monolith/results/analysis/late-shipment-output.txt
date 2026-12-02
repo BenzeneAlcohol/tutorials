@@ -1,0 +1,27 @@
+none run-1: RESULT: FAIL | DUPLICATE: 1,NOT SAVED: 1 SHP-0002 for order-0001 | app: 1 timeout
+   0.00 s  request 1 arrives, key: none
+   4.99 s  request 2 arrives, key: none
+   5.09 s  SHP-0001 created by request 2
+   6.01 s  SHP-0002 created by request 1
+none run-2: RESULT: FAIL | DUPLICATE: 1,NOT SAVED: 1 SHP-0002 for order-0001 | app: 1 timeout
+   0.00 s  request 1 arrives, key: none
+   4.99 s  request 2 arrives, key: none
+   5.09 s  SHP-0001 created by request 2
+   6.01 s  SHP-0002 created by request 1
+none run-3: RESULT: FAIL | DUPLICATE: 1,NOT SAVED: 1 SHP-0002 for order-0001 | app: 1 timeout
+   0.00 s  request 1 arrives, key: none
+   5.00 s  request 2 arrives, key: none
+   5.11 s  SHP-0001 created by request 2
+   6.01 s  SHP-0002 created by request 1
+order run-1: RESULT: PASS |   | app: 1 timeout
+   0.00 s  request 1 arrives, key: ship-order-0001
+   4.99 s  request 2 arrives, key: ship-order-0001
+   5.09 s  SHP-0001 created by request 2
+order run-2: RESULT: PASS |   | app: 1 timeout
+   0.00 s  request 1 arrives, key: ship-order-0001
+   5.00 s  request 2 arrives, key: ship-order-0001
+   5.11 s  SHP-0001 created by request 2
+order run-3: RESULT: PASS |   | app: 1 timeout
+   0.00 s  request 1 arrives, key: ship-order-0001
+   4.99 s  request 2 arrives, key: ship-order-0001
+   5.09 s  SHP-0001 created by request 2

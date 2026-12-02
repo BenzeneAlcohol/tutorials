@@ -1,0 +1,39 @@
+=== results/load-save-first-3000ms/run-1: save-first, 3000 ms warehouse, orders for 60 s
+STARTED
+Orders confirmed: 600 of 600
+Example failure: none
+Unanswered 60 s after the start: 220
+Latency of the 600 confirmed orders due in the first 60 s (ms): average 17690, p95 31191, p99 32242, worst 32842
+Orders confirmed to the client : 600
+Orders in Postgres             : 600
+Jobs in Postgres               : 0   (highest attempt number: 0)
+Requests to the warehouse      : 600
+Shipments at the warehouse     : 600
+Shipments saved in Postgres    : 600
+RESULT: PASS
+=== results/load-save-first-3000ms/run-2: save-first, 3000 ms warehouse, orders for 60 s
+STARTED
+Orders confirmed: 600 of 600
+Example failure: none
+Unanswered 60 s after the start: 220
+Latency of the 600 confirmed orders due in the first 60 s (ms): average 17665, p95 31187, p99 32209, worst 32648
+Orders confirmed to the client : 600
+Orders in Postgres             : 600
+Jobs in Postgres               : 0   (highest attempt number: 0)
+Requests to the warehouse      : 600
+Shipments at the warehouse     : 600
+Shipments saved in Postgres    : 600
+RESULT: PASS
+=== results/load-save-first-3000ms/run-3: save-first, 3000 ms warehouse, orders for 60 s
+STARTED
+Orders confirmed: 600 of 600
+Example failure: none
+Unanswered 60 s after the start: 220
+Latency of the 600 confirmed orders due in the first 60 s (ms): average 17689, p95 31186, p99 32211, worst 32759
+Orders confirmed to the client : 600
+Orders in Postgres             : 600
+Jobs in Postgres               : 0   (highest attempt number: 0)
+Requests to the warehouse      : 600
+Shipments at the warehouse     : 600
+Shipments saved in Postgres    : 600
+RESULT: PASS

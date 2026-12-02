@@ -1,0 +1,7 @@
+Orders confirmed to the client : 200
+Orders in Postgres             : 200
+Jobs in Postgres               : 0   (highest attempt number: 0)
+Requests to the warehouse      : 200
+Shipments at the warehouse     : 200
+Shipments saved in Postgres    : 200
+RESULT: PASS

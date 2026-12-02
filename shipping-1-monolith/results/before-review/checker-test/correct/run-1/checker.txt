@@ -1,0 +1,7 @@
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 1)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+RESULT: INCOMPLETE (work was still running, so this can't be a pass)

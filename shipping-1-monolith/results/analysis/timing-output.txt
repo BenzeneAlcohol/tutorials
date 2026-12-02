@@ -1,0 +1,58 @@
+# Time per call. Each block is one run: python3 results/analysis/timing.py <run folder> <busy threads, or 0>
+before-nodelay, baseline save-first, run-1
+  inside the warehouse (arrival -> shipment created): median 100.3 ms
+  checkout latency: median 107 ms, so time outside the warehouse's own work: 6.7 ms per call
+before-nodelay, baseline save-first, run-2
+  inside the warehouse (arrival -> shipment created): median 100.3 ms
+  checkout latency: median 106 ms, so time outside the warehouse's own work: 5.7 ms per call
+before-nodelay, baseline save-first, run-3
+  inside the warehouse (arrival -> shipment created): median 100.3 ms
+  checkout latency: median 106 ms, so time outside the warehouse's own work: 5.7 ms per call
+before-nodelay, test 1, run-1
+  inside the warehouse (arrival -> shipment created): median 3000.4 ms
+  full cycle per thread (one request -> that slot's next request): median 3047.9 ms
+  so time spent outside the warehouse's own work: 47.6 ms per call
+before-nodelay, test 1, run-2
+  inside the warehouse (arrival -> shipment created): median 3000.3 ms
+  full cycle per thread (one request -> that slot's next request): median 3048.0 ms
+  so time spent outside the warehouse's own work: 47.6 ms per call
+before-nodelay, test 1, run-3
+  inside the warehouse (arrival -> shipment created): median 3000.4 ms
+  full cycle per thread (one request -> that slot's next request): median 3047.9 ms
+  so time spent outside the warehouse's own work: 47.6 ms per call
+diagnosis, warehouse default, run-1
+  inside the warehouse (arrival -> shipment created): median 3000.4 ms
+  full cycle per thread (one request -> that slot's next request): median 3048.0 ms
+  so time spent outside the warehouse's own work: 47.6 ms per call
+diagnosis, warehouse default, run-2
+  inside the warehouse (arrival -> shipment created): median 3000.4 ms
+  full cycle per thread (one request -> that slot's next request): median 3048.0 ms
+  so time spent outside the warehouse's own work: 47.6 ms per call
+diagnosis, warehouse default, run-3
+  inside the warehouse (arrival -> shipment created): median 3000.5 ms
+  full cycle per thread (one request -> that slot's next request): median 3048.0 ms
+  so time spent outside the warehouse's own work: 47.6 ms per call
+diagnosis, warehouse nodelay, run-1
+  inside the warehouse (arrival -> shipment created): median 3000.4 ms
+  full cycle per thread (one request -> that slot's next request): median 3005.3 ms
+  so time spent outside the warehouse's own work: 4.9 ms per call
+diagnosis, warehouse nodelay, run-2
+  inside the warehouse (arrival -> shipment created): median 3000.4 ms
+  full cycle per thread (one request -> that slot's next request): median 3005.3 ms
+  so time spent outside the warehouse's own work: 4.9 ms per call
+diagnosis, warehouse nodelay, run-3
+  inside the warehouse (arrival -> shipment created): median 3000.4 ms
+  full cycle per thread (one request -> that slot's next request): median 3005.3 ms
+  so time spent outside the warehouse's own work: 4.9 ms per call
+final, test 1, run-1
+  inside the warehouse (arrival -> shipment created): median 3000.4 ms
+  full cycle per thread (one request -> that slot's next request): median 3006.1 ms
+  so time spent outside the warehouse's own work: 5.6 ms per call
+final, test 1, run-2
+  inside the warehouse (arrival -> shipment created): median 3000.4 ms
+  full cycle per thread (one request -> that slot's next request): median 3006.3 ms
+  so time spent outside the warehouse's own work: 5.9 ms per call
+final, test 1, run-3
+  inside the warehouse (arrival -> shipment created): median 3000.4 ms
+  full cycle per thread (one request -> that slot's next request): median 3006.3 ms
+  so time spent outside the warehouse's own work: 5.9 ms per call

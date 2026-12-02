@@ -1,0 +1,10 @@
+# How fast the backlog cleared in test 3 (final code): python3 results/analysis/drain.py <run folder>
+run-1
+  slow calls: 80; first fast call at 60.20 s; last slow call finished at 60.19 s
+  shipping rate while clearing the backlog: 37.6 jobs/s (so 106.4 ms per job per worker)
+run-2
+  slow calls: 80; first fast call at 60.18 s; last slow call finished at 60.17 s
+  shipping rate while clearing the backlog: 37.7 jobs/s (so 106.2 ms per job per worker)
+run-3
+  slow calls: 80; first fast call at 60.20 s; last slow call finished at 60.20 s
+  shipping rate while clearing the backlog: 37.8 jobs/s (so 105.9 ms per job per worker)

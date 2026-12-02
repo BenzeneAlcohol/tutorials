@@ -1,0 +1,14 @@
+Two requests at once, with the same key
+ok    requests recorded: 2
+ok    shipments created: 1
+ok    both replies have the same shipment ID: SHP-0001
+ok    statuses: 200 201
+Two requests at once, without a key
+ok    requests recorded: 2
+ok    shipments created: 2
+The same key with a different address
+ok    status: 422
+ok    shipments in total haven't changed: 3
+Counting requests that are still running, with a 1 s delay
+ok    active during the request: 1
+ok    active afterwards: 0

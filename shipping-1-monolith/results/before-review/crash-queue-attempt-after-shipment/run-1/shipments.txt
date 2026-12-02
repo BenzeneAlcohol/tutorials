@@ -1,0 +1,2 @@
+SHP-0001	order-0001	ship-order-0001-attempt-1	1	2026-11-30T15:40:16.220666256Z
+SHP-0002	order-0001	ship-order-0001-attempt-2	2	2026-11-30T15:40:16.861885959Z

@@ -1,0 +1,201 @@
+=== results/crash-save-first-order-between-steps/run-1
+kill -9 at 15:39:34.857, app process 496062
+Orders confirmed to the client : 0
+Orders in Postgres             : 1
+Jobs in Postgres               : 0   (highest attempt number: 0)
+Requests to the warehouse      : 0
+Shipments at the warehouse     : 0
+Shipments saved in Postgres    : 0
+MISSING: 1   (we have the order, but the warehouse has no shipment for it)
+  order-0001
+RESULT: FAIL
+=== results/crash-save-first-order-between-steps/run-2
+kill -9 at 15:39:39.883, app process 496603
+Orders confirmed to the client : 0
+Orders in Postgres             : 1
+Jobs in Postgres               : 0   (highest attempt number: 0)
+Requests to the warehouse      : 0
+Shipments at the warehouse     : 0
+Shipments saved in Postgres    : 0
+MISSING: 1   (we have the order, but the warehouse has no shipment for it)
+  order-0001
+RESULT: FAIL
+=== results/crash-save-first-order-between-steps/run-3
+kill -9 at 15:39:44.911, app process 497150
+Orders confirmed to the client : 0
+Orders in Postgres             : 1
+Jobs in Postgres               : 0   (highest attempt number: 0)
+Requests to the warehouse      : 0
+Shipments at the warehouse     : 0
+Shipments saved in Postgres    : 0
+MISSING: 1   (we have the order, but the warehouse has no shipment for it)
+  order-0001
+RESULT: FAIL
+=== results/crash-ship-first-order-between-steps/run-1
+kill -9 at 15:39:50.256, app process 497695
+Orders confirmed to the client : 0
+Orders in Postgres             : 0
+Jobs in Postgres               : 0   (highest attempt number: 0)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 0
+UNEXPECTED: 1   (the warehouse has a shipment for an order we don't have)
+  SHP-0001 for order-0001
+NOT SAVED: 1   (the warehouse has a shipment ID that we haven't saved for that order)
+  SHP-0001 for order-0001
+RESULT: FAIL
+=== results/crash-ship-first-order-between-steps/run-2
+kill -9 at 15:39:55.710, app process 498252
+Orders confirmed to the client : 0
+Orders in Postgres             : 0
+Jobs in Postgres               : 0   (highest attempt number: 0)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 0
+UNEXPECTED: 1   (the warehouse has a shipment for an order we don't have)
+  SHP-0001 for order-0001
+NOT SAVED: 1   (the warehouse has a shipment ID that we haven't saved for that order)
+  SHP-0001 for order-0001
+RESULT: FAIL
+=== results/crash-ship-first-order-between-steps/run-3
+kill -9 at 15:40:00.991, app process 498807
+Orders confirmed to the client : 0
+Orders in Postgres             : 0
+Jobs in Postgres               : 0   (highest attempt number: 0)
+Requests to the warehouse      : 1
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 0
+UNEXPECTED: 1   (the warehouse has a shipment for an order we don't have)
+  SHP-0001 for order-0001
+NOT SAVED: 1   (the warehouse has a shipment ID that we haven't saved for that order)
+  SHP-0001 for order-0001
+RESULT: FAIL
+=== results/crash-queue-none-after-shipment/run-2
+kill -9 at 15:40:06.347, app process 499362
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 2
+Shipments saved in Postgres    : 1
+DUPLICATE: 1   (the warehouse has more than one shipment for an order)
+  order-0001 has 2 shipments: SHP-0001, SHP-0002
+NOT SAVED: 1   (the warehouse has a shipment ID that we haven't saved for that order)
+  SHP-0001 for order-0001
+Requests for order-0001:
+  request 1   key: none   created SHP-0001, NOT SAVED in our database
+  request 2   key: none   created SHP-0002, saved in our database
+  Likely cause: the app didn't send a key
+RESULT: FAIL
+Valid run: the warehouse received the request twice
+=== results/crash-queue-none-after-shipment/run-3
+kill -9 at 15:40:11.356, app process 499953
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 2
+Shipments saved in Postgres    : 1
+DUPLICATE: 1   (the warehouse has more than one shipment for an order)
+  order-0001 has 2 shipments: SHP-0001, SHP-0002
+NOT SAVED: 1   (the warehouse has a shipment ID that we haven't saved for that order)
+  SHP-0001 for order-0001
+Requests for order-0001:
+  request 1   key: none   created SHP-0001, NOT SAVED in our database
+  request 2   key: none   created SHP-0002, saved in our database
+  Likely cause: the app didn't send a key
+RESULT: FAIL
+Valid run: the warehouse received the request twice
+=== results/crash-queue-attempt-after-shipment/run-1
+kill -9 at 15:40:16.335, app process 500524
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 2
+Shipments saved in Postgres    : 1
+DUPLICATE: 1   (the warehouse has more than one shipment for an order)
+  order-0001 has 2 shipments: SHP-0001, SHP-0002
+NOT SAVED: 1   (the warehouse has a shipment ID that we haven't saved for that order)
+  SHP-0001 for order-0001
+Requests for order-0001:
+  request 1   key: ship-order-0001-attempt-1   created SHP-0001, NOT SAVED in our database
+  request 2   key: ship-order-0001-attempt-2   created SHP-0002, saved in our database
+  Likely cause: the key changed between attempts
+RESULT: FAIL
+Valid run: the warehouse received the request twice
+=== results/crash-queue-attempt-after-shipment/run-2
+kill -9 at 15:40:21.406, app process 501121
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 2
+Shipments saved in Postgres    : 1
+DUPLICATE: 1   (the warehouse has more than one shipment for an order)
+  order-0001 has 2 shipments: SHP-0001, SHP-0002
+NOT SAVED: 1   (the warehouse has a shipment ID that we haven't saved for that order)
+  SHP-0001 for order-0001
+Requests for order-0001:
+  request 1   key: ship-order-0001-attempt-1   created SHP-0001, NOT SAVED in our database
+  request 2   key: ship-order-0001-attempt-2   created SHP-0002, saved in our database
+  Likely cause: the key changed between attempts
+RESULT: FAIL
+Valid run: the warehouse received the request twice
+=== results/crash-queue-attempt-after-shipment/run-3
+kill -9 at 15:40:26.379, app process 501714
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 2
+Shipments saved in Postgres    : 1
+DUPLICATE: 1   (the warehouse has more than one shipment for an order)
+  order-0001 has 2 shipments: SHP-0001, SHP-0002
+NOT SAVED: 1   (the warehouse has a shipment ID that we haven't saved for that order)
+  SHP-0001 for order-0001
+Requests for order-0001:
+  request 1   key: ship-order-0001-attempt-1   created SHP-0001, NOT SAVED in our database
+  request 2   key: ship-order-0001-attempt-2   created SHP-0002, saved in our database
+  Likely cause: the key changed between attempts
+RESULT: FAIL
+Valid run: the warehouse received the request twice
+=== results/crash-queue-order-after-shipment/run-1
+kill -9 at 15:40:31.445, app process 502312
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+Requests for order-0001:
+  request 1   key: ship-order-0001   created SHP-0001, saved in our database
+  request 2   key: ship-order-0001   didn't create a shipment
+RESULT: PASS
+Valid run: the warehouse received the request twice
+=== results/crash-queue-order-after-shipment/run-2
+kill -9 at 15:40:36.472, app process 502898
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+Requests for order-0001:
+  request 1   key: ship-order-0001   created SHP-0001, saved in our database
+  request 2   key: ship-order-0001   didn't create a shipment
+RESULT: PASS
+Valid run: the warehouse received the request twice
+=== results/crash-queue-order-after-shipment/run-3
+kill -9 at 15:40:41.409, app process 503473
+Orders confirmed to the client : 1
+Orders in Postgres             : 1
+Jobs in Postgres               : 1   (highest attempt number: 2)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 1
+Shipments saved in Postgres    : 1
+Requests for order-0001:
+  request 1   key: ship-order-0001   created SHP-0001, saved in our database
+  request 2   key: ship-order-0001   didn't create a shipment
+RESULT: PASS
+Valid run: the warehouse received the request twice

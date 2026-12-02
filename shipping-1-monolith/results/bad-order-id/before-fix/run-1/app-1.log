@@ -1,0 +1,16 @@
+Jobs recovered: 0
+READY app, mode queue, key order, 4 workers
+java.lang.IllegalArgumentException: Illegal character in query at index 41: http://localhost:8119/shipments?orderId=a b
+	at java.base/java.net.URI.create(URI.java:932)
+	at demo.WarehouseClient.buildRequest(WarehouseClient.java:42)
+	at demo.WarehouseClient.createShipment(WarehouseClient.java:34)
+	at demo.Worker.processNextJob(Worker.java:42)
+	at demo.Worker.run(Worker.java:22)
+Caused by: java.net.URISyntaxException: Illegal character in query at index 41: http://localhost:8119/shipments?orderId=a b
+	at java.base/java.net.URI$Parser.fail(URI.java:2995)
+	at java.base/java.net.URI$Parser.checkChars(URI.java:3166)
+	at java.base/java.net.URI$Parser.parseHierarchical(URI.java:3254)
+	at java.base/java.net.URI$Parser.parse(URI.java:3196)
+	at java.base/java.net.URI.<init>(URI.java:645)
+	at java.base/java.net.URI.create(URI.java:930)
+	... 4 more

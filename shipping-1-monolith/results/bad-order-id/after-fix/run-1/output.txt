@@ -1,0 +1,8 @@
+PUT /orders/a%20b        -> 400
+GET /orders/from-a-get   -> 405
+PUT /orders/order-0001   -> 201
+the app is still running
+at the end, the app is running
+orders and jobs (order | status | attempt):
+order-0001|done|1
+why it stopped:

@@ -1,0 +1,39 @@
+=== results/load-queue-3000ms-then-normal/run-1: queue, 3000 ms warehouse, orders for 90 s, 100 ms warehouse after 60 s
+STARTED
+Orders confirmed: 900 of 900
+Example failure: none
+Unanswered 60 s after the start: 0
+Latency of the 600 confirmed orders due in the first 60 s (ms): average 6, p95 7, p99 9, worst 374
+Orders confirmed to the client : 900
+Orders in Postgres             : 900
+Jobs in Postgres               : 900   (highest attempt number: 1)
+Requests to the warehouse      : 900
+Shipments at the warehouse     : 900
+Shipments saved in Postgres    : 900
+RESULT: PASS
+=== results/load-queue-3000ms-then-normal/run-2: queue, 3000 ms warehouse, orders for 90 s, 100 ms warehouse after 60 s
+STARTED
+Orders confirmed: 900 of 900
+Example failure: none
+Unanswered 60 s after the start: 0
+Latency of the 600 confirmed orders due in the first 60 s (ms): average 6, p95 7, p99 10, worst 382
+Orders confirmed to the client : 900
+Orders in Postgres             : 900
+Jobs in Postgres               : 900   (highest attempt number: 1)
+Requests to the warehouse      : 900
+Shipments at the warehouse     : 900
+Shipments saved in Postgres    : 900
+RESULT: PASS
+=== results/load-queue-3000ms-then-normal/run-3: queue, 3000 ms warehouse, orders for 90 s, 100 ms warehouse after 60 s
+STARTED
+Orders confirmed: 900 of 900
+Example failure: none
+Unanswered 60 s after the start: 0
+Latency of the 600 confirmed orders due in the first 60 s (ms): average 6, p95 8, p99 13, worst 359
+Orders confirmed to the client : 900
+Orders in Postgres             : 900
+Jobs in Postgres               : 900   (highest attempt number: 1)
+Requests to the warehouse      : 900
+Shipments at the warehouse     : 900
+Shipments saved in Postgres    : 900
+RESULT: PASS

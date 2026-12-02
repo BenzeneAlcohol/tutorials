@@ -1,0 +1,24 @@
+One correct order, and every kind of problem
+ok    LOST: 1
+ok    DUPLICATE: 3
+ok    MISSING: 1
+ok    UNEXPECTED: 1
+ok    NOT SAVED: 2
+ok    NOT FOUND: 1
+ok    NO JOB: 1
+ok    NOT DONE: 1
+ok    DONE WITHOUT SHIPMENT: 1
+ok    cause without a key: Likely cause: the app didn't send a key
+ok    cause with a changed key: Likely cause: the key changed between attempts
+ok    cause with the same key: Likely cause: the warehouse forgot the key, or its duplicate protection failed
+ok    times the correct order is reported: 0
+ok    times the unconfirmed order is reported: 0
+ok    result: RESULT: FAIL
+We saved the right shipment ID, but for the wrong order
+ok    NOT SAVED: 1
+ok    NOT FOUND: 1
+ok    DUPLICATE: 0
+Only the correct order
+ok    result: RESULT: PASS
+The same records, while work is still running
+ok    result: RESULT: INCOMPLETE (work was still running, so this can't be a pass)

@@ -1,0 +1,8 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo
+      POSTGRES_DB: demo
+    ports: ["5434:5432"]     # 5434 so it doesn't clash with pg-pooling (5433)

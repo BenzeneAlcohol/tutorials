@@ -1,0 +1,13 @@
+Orders confirmed to the client : 1
+Orders in Postgres             : 2
+Jobs in Postgres               : 2   (highest attempt number: 1)
+Requests to the warehouse      : 2
+Shipments at the warehouse     : 2
+Shipments saved in Postgres    : 2
+NOT SAVED: 1   (the warehouse has a shipment ID that we haven't saved for that order)
+  SHP-20 for order-b
+NOT FOUND: 1   (we saved a shipment ID that the warehouse doesn't have for that order)
+  SHP-20 for order-ok
+DONE WITHOUT SHIPMENT: 1   (a finished job without a saved shipment ID)
+  order-b
+RESULT: FAIL

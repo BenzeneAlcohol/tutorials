@@ -1,0 +1,5 @@
+STARTED
+Orders confirmed: 1 of 1
+Example failure: none
+Unanswered 1 s after the start: 0
+Latency of the 1 confirmed orders due in the first 1 s (ms): average 252, p95 252, p99 252, worst 252

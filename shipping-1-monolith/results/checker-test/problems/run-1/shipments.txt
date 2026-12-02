@@ -1,0 +1,11 @@
+SHP-01	order-ok	ship-order-ok	1	2026-11-30T12:00:00Z
+SHP-02	dup-no-key	none	2	2026-11-30T12:00:00Z
+SHP-03	dup-no-key	none	3	2026-11-30T12:00:00Z
+SHP-04	dup-changed-key	attempt-1	4	2026-11-30T12:00:00Z
+SHP-05	dup-changed-key	attempt-2	5	2026-11-30T12:00:00Z
+SHP-06	dup-same-key	same	6	2026-11-30T12:00:00Z
+SHP-07	dup-same-key	same	7	2026-11-30T12:00:00Z
+SHP-08	not-saved	k8	8	2026-11-30T12:00:00Z
+SHP-09	not-found	k9	9	2026-11-30T12:00:00Z
+SHP-10	unexpected	k10	10	2026-11-30T12:00:00Z
+SHP-11	no-job	k11	11	2026-11-30T12:00:00Z

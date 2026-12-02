@@ -1,0 +1,4 @@
+STARTED
+Orders confirmed: 0 of 1
+Example failure: order-0001: no reply (IOException)
+Unanswered 1 s after the start: 0

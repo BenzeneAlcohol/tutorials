@@ -1,0 +1,3 @@
+order-ok	0	201	5
+lost	0	201	5
+never-confirmed	0	500	5
